@@ -3,10 +3,10 @@ name: Test patches
 on:
   push:
     branches:
-      - 11.4.x
+      - 11.5.x
   pull_request:
     branches:
-      - 11.4.x
+      - 11.5.x
   schedule:
     # Weekly, so that a patch file disappearing upstream turns the branch red.
     - cron: '0 6 * * 1'
@@ -96,6 +96,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: install-log-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}-composer-patches-${{ matrix.composer-patches }}
+          name: install-log-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.run_id }}-composer-patches-${{ matrix.composer-patches }}
           path: tests/build/install.log
           if-no-files-found: ignore
