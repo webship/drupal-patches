@@ -6,6 +6,8 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Change the Drupal Core patch for [#3049332](https://www.drupal.org/i/3049332) (missing or broken inline blocks) to the file re-rolled for Drupal 12.0: the 11.4 file does not apply to 12.0.1, whose `InlineBlock` promotes its constructor properties
+
 ## [12.0.0] - 2026-10-01
 
 - Carry the 17 core patches from `11.4.x` that apply to Drupal 12.0.0-beta1, from the same files on the `patches` branch
